@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EDITOR - Cinematic Video Editing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#690005",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#eed9ff",
+                        "on-secondary-fixed-variant": "#513e6b",
+                        "on-secondary": "#3a2753",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "primary-fixed-dim": "#8a2be2",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#24113d",
+                        "inverse-primary": "#8422dc",
+                        "background": "#0a0510",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#480081",
+                        "surface-container-lowest": "#050208",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary-container": "#626464",
+                        "surface-container": "#150a21",
+                        "surface": "#0a0510",
+                        "on-surface-variant": "#cfc2d7",
+                        "on-primary-container": "#efdbff",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary": "#2f3131",
+                        "on-primary-fixed-variant": "#6700b5",
+                        "surface-tint": "#8a2be2",
+                        "on-secondary-container": "#c7aee4",
+                        "on-primary-fixed": "#2c0051",
+                        "secondary-fixed": "#eddcff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "outline": "#988ca0",
+                        "outline-variant": "#4c4354",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary": "#8a2be2",
+                        "on-tertiary-container": "#e1e1e1",
+                        "secondary-fixed-dim": "#d5bcf3",
+                        "primary-fixed": "#dcb8ff",
+                        "secondary-container": "#54406e",
+                        "surface-variant": "#221533",
+                        "secondary": "#d5bcf3",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#c6c6c7",
+                        "surface-bright": "#3a3939",
+                        "surface-dim": "#131313"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-xl": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "500" }],
+                        "headline-md": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "display-xl": ["80px", { lineHeight: "90px", letterSpacing: "-0.03em", fontWeight: "700" }],
+                        "headline-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+        }
+        .glass-card {
+            background-color: rgba(138, 43, 226, 0.05);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(138, 43, 226, 0.15);
+            border-left: 1px solid rgba(138, 43, 226, 0.15);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.05);
+            border-right: 1px solid rgba(138, 43, 226, 0.05);
+        }
+        .glow-btn {
+            border: 2px solid #6700b5;
+            box-shadow: 0 0 20px rgba(103, 0, 181, 0.4);
+            background: transparent;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(103, 0, 181, 0.7);
+            background: rgba(103, 0, 181, 0.2);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #8a2be2;
+            cursor: ew-resize;
+            z-index: 20;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.8);
+        }
+        .slider-handle::after {
+            content: '↔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 32px;
+            height: 32px;
+            background-color: #8a2be2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary selection:text-white">
+<div class="film-grain"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full h-[40px] z-50 bg-background/80 backdrop-blur-[20px] shadow-none backdrop-saturate-150 border-b border-primary/20 hidden md:flex">
+<div class="flex justify-between items-center px-8 w-full max-w-container-max mx-auto h-full">
+<a class="text-xl font-bold text-white tracking-tighter hover:text-primary transition-all duration-300" href="#">EDITOR</a>
+<div class="flex items-center gap-6">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-white/60 hover:text-primary transition-all duration-300" href="#work">Work</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-white/60 hover:text-primary transition-all duration-300" href="#services">Services</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-white/60 hover:text-primary transition-all duration-300" href="#process">Process</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-white/60 hover:text-primary transition-all duration-300" href="#about">About</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-white/60 hover:text-primary transition-all duration-300" href="#contact">Contact</a>
+</div>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-primary hover:text-primary-fixed transition-all duration-300 scale-95 active:scale-90" href="#contact">Let's Talk</a>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-[40px] px-margin-mobile md:px-8 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic hero background" class="w-full h-full object-cover opacity-30" data-alt="A dark, moody cinematic still from a high-end film production. The scene features deep, rich blacks and subtle, saturated neon purple and magenta lighting accents cutting through volumetric smoke. The visual aesthetic is highly polished, professional, and evocative of a late-night editing suite or a slick sci-fi thriller. The composition is wide and dramatic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqHfe7TAOJu-PwRqEsXJmQ6G7JxdP3HFJfWWeodn53HI0dceS0shddyguY6exLeAl0vs3TsE8v0-KAnMesPxeac9IjpS0OPHEi0-vi7rGg6F-z5UzSNZJS7R7P1xiEeWwd8VqYJB3_DBr2t8fTivjzTiYBdw5FXmVFVZJayArEDjpH6urm33B9YPiYnx6RH9LdM79KmIoFn4v4SMKjnRhIf51tNTDhFllF9mnhJUjc-yipaBA49dXNtXHrrYPDIWqXCWPTs-Jvh7o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(72,0,129,0.3)_0%,transparent_70%)]"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full text-center flex flex-col items-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 border border-primary/30">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(138,43,226,0.8)]"></span>
+<span class="font-label-sm text-label-sm text-primary-fixed">AVAILABLE FOR NEW PROJECTS</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-white mb-6 max-w-4xl text-glow leading-tight">
+                    Editing That Turns Raw Footage Into Stories
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                    Crafting high-impact narratives for luxury brands, top-tier creators, and commercial productions with cinematic precision.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 items-center justify-center">
+<button class="glow-btn px-8 py-4 rounded-full font-label-sm text-label-sm text-white flex items-center gap-2 group transition-all duration-300 bg-primary/10">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">play_circle</span>
+                        WATCH SHOWREEL
+                    </button>
+<a class="px-8 py-4 rounded-full glass-card font-label-sm text-label-sm text-white hover:bg-white/5 transition-all duration-300 border border-white/10" href="#contact">
+                        BOOK A CALL
+                    </a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 w-full max-w-3xl glass-card rounded-xl p-8 border border-primary/20 bg-surface/50">
+<div class="text-center">
+<p class="font-headline-lg text-headline-lg text-white mb-1">50+</p>
+<p class="font-label-sm text-label-sm text-primary">PROJECTS</p>
+</div>
+<div class="text-center">
+<p class="font-headline-lg text-headline-lg text-white mb-1">10M</p>
+<p class="font-label-sm text-label-sm text-primary">VIEWS GENERATED</p>
+</div>
+<div class="text-center">
+<p class="font-headline-lg text-headline-lg text-white mb-1">4K</p>
+<p class="font-label-sm text-label-sm text-primary">DELIVERY</p>
+</div>
+<div class="text-center">
+<p class="font-headline-lg text-headline-lg text-white mb-1">24h</p>
+<p class="font-label-sm text-label-sm text-primary">TURNAROUND</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Filter Tabs -->
+<section class="py-12 px-margin-mobile md:px-8 max-w-container-max mx-auto border-t border-primary/20" id="portfolio">
+<div class="flex flex-wrap justify-center gap-4 md:gap-8">
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm text-white bg-primary/20 border border-primary hover:bg-primary/40 transition-all">ALL WORK</button>
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm text-white/60 hover:text-white border border-transparent hover:border-white/20 transition-all">YOUTUBE</button>
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm text-white/60 hover:text-white border border-transparent hover:border-white/20 transition-all">ADS / COMMERCIAL</button>
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm text-white/60 hover:text-white border border-transparent hover:border-white/20 transition-all">REELS / SHORTS</button>
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm text-white/60 hover:text-white border border-transparent hover:border-white/20 transition-all">MUSIC VIDEOS</button>
+</div>
+</section>
+<!-- Featured Work -->
+<section class="py-section-gap px-margin-mobile md:px-8 max-w-container-max mx-auto" id="work">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Featured Work</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">A curated selection of my most impactful edits across commercial, documentary, and digital landscapes.</p>
+</div>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-2 hover:text-primary-fixed transition-colors" href="#">
+                    VIEW ALL PROJECTS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Featured -->
+<div class="md:col-span-8 group relative rounded-xl overflow-hidden glass-card cursor-pointer border border-primary/20">
+<div class="aspect-video w-full relative">
+<img alt="Featured project thumbnail" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" data-alt="A striking cinematic still of a high-end commercial shot. The image shows a sleek sports car driving through a neon-lit futuristic cityscape at night. The lighting is dominated by deep blacks and vibrant, glowing purple and magenta hues. The visual style is highly polished, professional, and evocative of a modern cyberpunk aesthetic. The composition is dynamic and dramatic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlps62I2mVgIIZ-_176eIp2FIoMYg0Ib9VLIWRbzlPkgH0-8A2zjCOYMx7CEC7TcNaL6BH5qMSu1Pa42eXobQ65uspJPsBKPS7cU-bIlZ6WOxTpS3p0hpdo6qXjmOJTKhA6fUq3-fI9zGKuOl2-2PJEHNbq1Dt5_iwJETnlBBACtYGCn7KhfVSDjdZGa2FFBWN_ipJvCNXlD64zfwKd9qt3RwUrrZypolSkfr6lnrJ1Cs7lkD6QbetIJyAl4wJdpKUHsR353Sf2fg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<div class="w-20 h-20 rounded-full bg-primary/30 backdrop-blur-md flex items-center justify-center border border-primary/60 shadow-[0_0_30px_rgba(138,43,226,0.5)]">
+<span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="flex gap-3 mb-3">
+<span class="px-3 py-1 rounded-full bg-primary/20 border border-primary/30 font-label-sm text-label-sm text-primary-fixed text-[10px]">COMMERCIAL</span>
+<span class="px-3 py-1 rounded-full bg-primary/20 border border-primary/30 font-label-sm text-label-sm text-primary-fixed text-[10px]">COLOR GRADING</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white">Neon Nights - Global Campaign</h3>
+</div>
+</div>
+</div>
+<!-- Side Thumbnails -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="group relative rounded-xl overflow-hidden glass-card cursor-pointer flex-1 border border-primary/10">
+<img alt="Project thumbnail" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-70 group-hover:opacity-100 mix-blend-luminosity hover:mix-blend-normal" data-alt="A moody, atmospheric shot of an urban landscape at dusk. The scene is illuminated by streetlights and the faint glow of city buildings. The color palette features deep blues and subtle, glowing neon purple accents. The visual style is cinematic, raw, and slightly gritty, reminiscent of a modern indie film. The composition is focused on the interplay of light and shadow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH5f4fV5c7gi_lvgPvrPyuzyPkuG1DAMF45R8koKXXKAmoPCTqyy_ksCtON0QrpqYryKvSb7JlEO0voZzGpm1rC5X8cKoMKETMZ5d7tkPPuRFAXpi26kIQW1nN2CTRGWY9bxV_9WBJv01MR3oUIbKc96ahBTaSGYuonMOIXsPWczb-IcVQ2yjKfv1NiOVG-F_XfN1feSVuP0eipJRFljWGsyPcF3MZOp8GEUqM4BNy42mN2wC0wWOmUizTU6L9Jb2aw1VBd7UxqVs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/95 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 w-full">
+<h3 class="font-body-lg text-body-lg text-white font-semibold mb-1">Urban Explorer Series</h3>
+<p class="font-label-sm text-label-sm text-primary text-[10px]">YOUTUBE DOC</p>
+</div>
+</div>
+<div class="group relative rounded-xl overflow-hidden glass-card cursor-pointer flex-1 border border-primary/10">
+<img alt="Project thumbnail" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-70 group-hover:opacity-100 mix-blend-luminosity hover:mix-blend-normal" data-alt="A highly stylized, abstract visual featuring flowing, liquid-like metallic textures. The surfaces reflect deep, saturated purple and dark ambient light, creating a mysterious and luxurious atmosphere. The visual aesthetic is modern, clean, and highly polished, resembling a high-end beauty or technology commercial. The composition focuses on organic curves and reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAozUzt_6c_skQENytmBLHuba7IaxpNfWMrO_A6uUlOR1vuMECysw2e7F3P06dmweO_KPZohx_P0PssGAGqrjiUJMDD7B7MApQtcWjtkN8Fp5lYTEGOA-SjbfuhMg-W_xCNtEo2NZmES4CK6j8kKKnI5CzhbtuSZQbrTV0Q1jBws3dkXGQcwMGDCZvWAbhDILbm0xLKRuPL4VWbKKzUBPw0Y0j86mcrlJ9Cx9moyi7ZjwtlkVuXrDQfMunQddXfU57GgOpTzghSl7Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/95 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 w-full">
+<h3 class="font-body-lg text-body-lg text-white font-semibold mb-1">Liquid Gold</h3>
+<p class="font-label-sm text-label-sm text-primary text-[10px]">BEAUTY AD</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Before & After Breakdown -->
+<section class="py-section-gap px-margin-mobile md:px-8 bg-surface-variant/30 border-y border-primary/20">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Editing Breakdown</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">See the difference professional color grading and precision editing makes. Drag the slider to compare raw LOG footage with the final cinematic grade.</p>
+</div>
+<div class="relative w-full max-w-5xl mx-auto aspect-video rounded-xl overflow-hidden border border-primary/30 shadow-[0_0_50px_rgba(72,0,129,0.3)]">
+<!-- RAW Image (Bottom) -->
+<img alt="Raw Footage" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-75 brightness-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyZCIjxRuGXXKbIPCQttpihd6T0GNZeFBhXUnPZcvZDtAmvNesEv62OAXv6vWuLwR3owW-lQdsO4_o8oxnOn0kc55LJ3onqGtgrdFP6NTD0n5kajjrTrez_Q6jNAxDL_PFh8wjVEthFN-JmyA-xpUSEnlQGLeU09UJ6LnggzcCSTnBD4hlAd-hha51ZbXWtz34fEUfB3ls75ubQmvR4Yfi7qwmkexCc_v1IPRbw1jL9FQ-DpWG_TvydsKJy4Kw26wxwD9WfMk0Tg0"/>
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-sm px-4 py-1 rounded text-white/60 font-label-sm text-xs border border-white/10 z-0">RAW LOG</div>
+<!-- GRADED Image (Top) - Clipped -->
+<div class="absolute inset-0 overflow-hidden w-1/2" style="border-right: 2px solid #8a2be2;">
+<img alt="Graded Footage" class="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover filter brightness-110 contrast-125 saturate-150 hue-rotate-[280deg]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPBX2oYt30yqrm57KXXGxJm8e-TySwh2fiM5763fmLcD54m5aRnXHDmavI48W3KujvJ2nfQtqOsagCdqEcXZVAw8peLzpw6HSr_1fTXC7tbvRMJitBdqQbDFgLPIV3JxfZamqrrtpWChz0lx7HpPck4vkPoB6BW4cQxGQpv0XYvdq0zC9nemIrfBSge6bPVSNuLW-FVBth2V_IzcPXQ52CtBLsR7Y16KfBI6Zt8lSPHvUrI0tblE8g6u67-Ld5bwmpSOAyL0ngLdQ"/>
+<div class="absolute bottom-4 left-4 bg-primary/20 backdrop-blur-sm px-4 py-1 rounded text-primary-fixed font-label-sm text-xs border border-primary/50">FINAL GRADE</div>
+</div>
+<!-- Slider Handle -->
+<div class="absolute top-0 bottom-0 w-1 bg-primary left-1/2 transform -translate-x-1/2 cursor-ew-resize shadow-[0_0_10px_rgba(138,43,226,0.8)] z-10 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_0_15px_rgba(138,43,226,0.8)]">
+<span class="material-symbols-outlined text-white text-sm">swap_horiz</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-section-gap px-margin-mobile md:px-8 max-w-container-max mx-auto" id="services">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Post-Production Services</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Comprehensive editing solutions tailored for high-end digital content, commercial campaigns, and narrative storytelling.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service 1 -->
+<div class="glass-card p-8 rounded-xl border border-primary/20 hover:border-primary/50 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors border border-primary/30">
+<span class="material-symbols-outlined text-primary text-2xl">movie_edit</span>
+</div>
+<h3 class="font-headline-md text-2xl text-white mb-4">Offline Editing</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Crafting the core narrative from raw footage. Focusing on pacing, rhythm, and story structure to build a compelling visual foundation.</p>
+<ul class="space-y-3 font-label-sm text-xs text-white/70">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Narrative Structure</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Multi-cam Syncing</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Assembly &amp; Rough Cuts</li>
+</ul>
+</div>
+<!-- Service 2 -->
+<div class="glass-card p-8 rounded-xl border border-primary/20 hover:border-primary/50 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors border border-primary/30">
+<span class="material-symbols-outlined text-primary text-2xl">palette</span>
+</div>
+<h3 class="font-headline-md text-2xl text-white mb-4">Color Grading</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Elevating the visual aesthetic with professional color correction and creative grading to establish mood and cinematic quality.</p>
+<ul class="space-y-3 font-label-sm text-xs text-white/70">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Rec.709 Conversion</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Look Development</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Shot Matching</li>
+</ul>
+</div>
+<!-- Service 3 -->
+<div class="glass-card p-8 rounded-xl border border-primary/20 hover:border-primary/50 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors border border-primary/30">
+<span class="material-symbols-outlined text-primary text-2xl">graphic_eq</span>
+</div>
+<h3 class="font-headline-md text-2xl text-white mb-4">Sound Design</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Immersive audio post-production. Layering sound effects, foley, and mixing to enhance the emotional impact of the edit.</p>
+<ul class="space-y-3 font-label-sm text-xs text-white/70">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Audio Mixing &amp; Mastering</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Foley &amp; SFX Integration</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Dialogue Cleanup</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-primary/20 bg-background/95 no-shadow mt-24">
+<div class="max-w-container-max mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-lg font-black text-white">EDITOR</div>
+<div class="flex gap-6">
+<a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-white/50 hover:text-primary transition-colors duration-500" href="#">Instagram</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-white/50 hover:text-primary transition-colors duration-500" href="#">Vimeo</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-white/50 hover:text-primary transition-colors duration-500" href="#">LinkedIn</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-white/50 hover:text-primary transition-colors duration-500" href="#">Back to Top</a>
+</div>
+<div class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-primary-fixed/50">
+                © 2024 CINEMATIC REEL. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+</body></html>

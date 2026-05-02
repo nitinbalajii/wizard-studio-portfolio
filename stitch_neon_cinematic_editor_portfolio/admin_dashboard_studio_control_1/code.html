@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Studio Admin - Projects Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#131313",
+                    "outline-variant": "#4c4354",
+                    "outline": "#988ca0",
+                    "inverse-primary": "#8422dc",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#513e6b",
+                    "tertiary": "#c6c6c7",
+                    "secondary-fixed": "#eddcff",
+                    "primary-container": "#8a2be2",
+                    "surface-bright": "#3a3939",
+                    "surface": "#131313",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-fixed": "#24113d",
+                    "on-primary": "#480081",
+                    "on-error": "#690005",
+                    "surface-tint": "#dcb8ff",
+                    "inverse-on-surface": "#313030",
+                    "secondary": "#d5bcf3",
+                    "on-tertiary": "#2f3131",
+                    "on-surface-variant": "#cfc2d7",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#c7aee4",
+                    "on-primary-fixed-variant": "#6700b5",
+                    "on-secondary": "#3a2753",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "tertiary-container": "#626464",
+                    "surface-variant": "#353534",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#d5bcf3",
+                    "inverse-surface": "#e5e2e1",
+                    "primary-fixed-dim": "#dcb8ff",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary-container": "#54406e",
+                    "primary-fixed": "#efdbff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed": "#2c0051",
+                    "error": "#ffb4ab",
+                    "surface-container": "#201f1f",
+                    "primary": "#dcb8ff",
+                    "on-primary-container": "#eed9ff",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-container": "#e1e1e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "section-gap": "120px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Space Grotesk"
+                    ],
+                    "display-xl": [
+                            "Space Grotesk"
+                    ],
+                    "label-sm": [
+                            "Space Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Space Grotesk"
+                    ],
+                    "body-md": [
+                            "Manrope"
+                    ],
+                    "body-lg": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-xl": [
+                            "80px",
+                            {
+                                    "lineHeight": "90px",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            position: relative;
+        }
+        
+        /* Global Film Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .glass-panel {
+            background-color: theme('colors.surface-container');
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid theme('colors.outline-variant');
+            box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.05), inset 0px -1px 0px 0px rgba(255, 255, 255, 0.02);
+        }
+
+        .glow-button {
+            border: 2px solid theme('colors.primary-container');
+            box-shadow: 0 0 15px theme('colors.primary-container');
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .glow-button:hover {
+            box-shadow: 0 0 25px theme('colors.primary-container'), inset 0 0 10px theme('colors.primary-container');
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+
+        .inner-glow-border {
+            box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.05), inset 0px -1px 0px 0px rgba(255, 255, 255, 0.02);
+        }
+        
+        .hover-flashlight:hover {
+            background: radial-gradient(circle at center, rgba(138,43,226,0.15) 0%, rgba(32,31,31,0.5) 100%);
+        }
+        
+        /* Custom Scrollbar for Kanban */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden selection:bg-primary-container selection:text-white">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-8 z-40 bg-surface-container backdrop-blur-2xl fixed left-0 top-0 w-64 border-r border-outline-variant inner-glow-border">
+<!-- Header -->
+<div class="px-8 mb-12 flex items-center gap-4">
+<img alt="Editor Profile" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A close-up portrait of a cinematic video editor in a dark, neon-lit studio. High-key purple rim lighting accents their face. Moody, high-contrast style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVm8q2eFIffYq9B6ayNMhrxDqtbMCurQRgJqTq0ef-5YrK1a5DlsgdD8teWLAcGpxUjB2dLdB2mdsBQNpLDy3-4r9GCCjH5NEYnpmoT82Kh_XZPSefH_KKH2SHCzCMgQJP6_ClD-GJbIC5qW6TyUrp8SScYm37Wsw3s6LCc8auOrwP8pqaH5KwRiEkkkJiutvoMQZY16056VNhmlyNVNKPwTuIpE7lF5NhWb7ZBw2z_j4Tb_4aPzhMoVoCDsJlJRE9X6jNT55BfPI"/>
+<div>
+<h2 class="font-headline-md text-on-background text-lg leading-tight tracking-tight">Studio Admin</h2>
+<p class="font-label-sm text-outline uppercase text-[10px] tracking-widest mt-1">Midnight Shift</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Analytics
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary/10 text-primary border-r-4 border-primary font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">movie</span>
+                Projects
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+                Media Vault
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+                Clients
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                Settings
+            </a>
+</div>
+<!-- CTA -->
+<div class="px-8 mb-8 mt-auto">
+<button class="w-full glow-button font-label-sm text-primary py-3 rounded-DEFAULT flex items-center justify-center gap-2 uppercase">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Project
+            </button>
+</div>
+<!-- Footer Links -->
+<div class="px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-2 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-4 px-4 py-2 rounded-lg text-outline hover:text-on-background hover:bg-surface-variant transition-transform hover:translate-x-1 font-['Space_Grotesk'] uppercase text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 h-full overflow-y-auto overflow-x-hidden bg-background relative">
+<!-- Top App Bar (Mobile) -->
+<header class="md:hidden flex justify-between items-center px-4 py-4 glass-panel sticky top-0 z-50">
+<span class="font-headline-md text-on-background text-xl tracking-tighter">Studio Admin</span>
+<button class="text-on-background">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="p-8 max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-2">Projects</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Active cinematic cuts and rendering queues.</p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="glass-panel text-on-background px-4 py-2 rounded-lg flex items-center gap-2 font-label-sm hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="glass-panel text-on-background px-4 py-2 rounded-lg flex items-center gap-2 font-label-sm hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                        Sort
+                    </button>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex gap-6 overflow-x-auto pb-8 snap-x">
+<!-- Column 1: Ingesting -->
+<div class="w-80 flex-shrink-0 snap-start flex flex-col gap-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-lg text-on-background">Ingesting</h3>
+<span class="bg-surface-variant text-outline px-2 py-1 rounded text-xs font-label-sm">2</span>
+</div>
+<!-- Card 1 -->
+<div class="glass-panel rounded-xl p-4 hover-flashlight transition-all cursor-pointer group">
+<div class="relative w-full h-32 rounded-lg overflow-hidden mb-4">
+<img alt="Raw footage" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105" data-alt="A close-up of a high-end digital cinema camera lens with purple and blue optical flares. Cinematic, moody lighting, dark tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8ET9Na9z6CKjGWYqMBltb64oh29Mg5ID6AWKoSFYCAHZKGjIXBcBAlloq4dzHWX417CAbtKMbBgs7Sjo_FpSH45-pi-m_RVsiHbx_6CsAjdiXT3UMleYEV2VBSjFM_1mYyxrzWyGbBu9iW4UKxUKN_wxGQUzammMZSx6jAOZ7ccuRfo2O2YQDOSKIrgruLf3ZgKcXccz-glRbTtz1b6RqnvqRBneFMNEBwGDMEkj1liKCekP41DiHnmHQQ_UondkWumPCw4dY25Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-2 right-2 text-xs font-label-sm text-on-background bg-black/50 px-2 py-1 rounded backdrop-blur-sm">RAW 8K</span>
+</div>
+<h4 class="font-headline-md text-on-background text-base mb-1">Neon Genesis Promo</h4>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Client: OMNI Corp</p>
+<div class="flex justify-between items-center">
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden mr-4">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+<span class="font-label-sm text-xs text-primary">45%</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-xl p-4 hover-flashlight transition-all cursor-pointer group">
+<div class="h-16 flex items-center justify-center border border-dashed border-outline-variant rounded-lg mb-4 text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">cloud_sync</span>
+</div>
+<h4 class="font-headline-md text-on-background text-base mb-1">Midnight Run Short</h4>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Client: Indie Vault</p>
+<div class="flex justify-between items-center">
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden mr-4">
+<div class="bg-outline-variant h-full w-[10%]"></div>
+</div>
+<span class="font-label-sm text-xs text-outline">10%</span>
+</div>
+</div>
+</div>
+<!-- Column 2: Assembly -->
+<div class="w-80 flex-shrink-0 snap-start flex flex-col gap-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-lg text-on-background">Assembly</h3>
+<span class="bg-surface-variant text-outline px-2 py-1 rounded text-xs font-label-sm">1</span>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-xl p-4 hover-flashlight transition-all cursor-pointer group">
+<div class="relative w-full h-32 rounded-lg overflow-hidden mb-4 border border-primary/30 shadow-[0_0_15px_rgba(138,43,226,0.1)]">
+<img alt="Timeline editing" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105" data-alt="A computer monitor displaying a complex non-linear video editing timeline with colorful audio and video tracks in a dark room. Deep purple ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC57j2IanVwoaFG0Xs5ezO3CZkU39ggDccbbZ4EZGMF0ymDWVWhrchdjQx_PSJeHc-k_b5_bZtXgVTIpFQnJZaCQE7VETl1AMon8CuriRFKHtIHgbfncy2Zxk0D_KYEo38Aixuxg1xN2qTFT6Tdeg_ufMRHu3G1CF0ppZzoi1Ve9z-rKovLIxpI635udqWlEW7d9b-WlTC_UxJY0lGu-eEfViPU4Jv-DCQX59NwIP4pUXNj6dtfsJatcM-v9p3sJ1zZxewe8kqw69Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-center justify-center">
+<div class="w-10 h-10 rounded-full bg-primary/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-primary/50 shadow-[0_0_15px_rgba(138,43,226,0.5)]">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<span class="absolute top-2 left-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+<h4 class="font-headline-md text-on-background text-base mb-1">Cyberpunk Reel</h4>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Client: Studio 9</p>
+<div class="flex gap-2">
+<span class="bg-surface-variant text-on-background px-2 py-1 rounded text-[10px] font-label-sm">VFX</span>
+<span class="bg-surface-variant text-on-background px-2 py-1 rounded text-[10px] font-label-sm">COLOR</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Rendering -->
+<div class="w-80 flex-shrink-0 snap-start flex flex-col gap-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-lg text-on-background">Rendering</h3>
+<span class="bg-surface-variant text-outline px-2 py-1 rounded text-xs font-label-sm">1</span>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel rounded-xl p-4 hover-flashlight transition-all cursor-pointer group bg-gradient-to-b from-primary/5 to-transparent border-t border-primary/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-headline-md text-on-background text-base mb-1">Luxury Perfume Ad</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Client: Noir Brand</p>
+</div>
+<span class="material-symbols-outlined text-primary animate-spin" style="animation-duration: 3s;">settings</span>
+</div>
+<div class="bg-surface-variant/50 p-3 rounded-lg mb-4">
+<div class="flex justify-between text-xs text-on-surface-variant mb-1 font-label-sm">
+<span>Pass 2/3: Global Illum</span>
+<span class="text-on-background">Est. 12m</span>
+</div>
+<div class="w-full bg-black/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[82%] shadow-[0_0_10px_rgba(138,43,226,0.8)]"></div>
+</div>
+</div>
+<button class="w-full py-2 rounded border border-outline-variant text-outline hover:text-on-background hover:bg-surface-variant transition-colors font-label-sm text-xs uppercase">Pause Render</button>
+</div>
+</div>
+<!-- Column 4: Review -->
+<div class="w-80 flex-shrink-0 snap-start flex flex-col gap-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-lg text-on-background">Client Review</h3>
+<span class="bg-surface-variant text-outline px-2 py-1 rounded text-xs font-label-sm">0</span>
+</div>
+<div class="glass-panel rounded-xl p-8 flex flex-col items-center justify-center text-center h-48 border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-outline-variant text-4xl mb-2">inbox</span>
+<p class="font-body-md text-outline-variant text-sm">No items pending review</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats Section -->
+<div class="mt-12">
+<h3 class="font-headline-md text-xl text-on-background mb-6">Vault Overview</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-6 rounded-xl border-l-4 border-l-primary flex items-center justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Total Storage</p>
+<p class="font-headline-lg text-on-background text-3xl">12.4 <span class="text-sm text-outline">TB</span></p>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl opacity-50">dns</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Projects Delivered</p>
+<p class="font-headline-lg text-on-background text-3xl">48</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-3xl">task_alt</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Avg Turnaround</p>
+<p class="font-headline-lg text-on-background text-3xl">4.2 <span class="text-sm text-outline">Days</span></p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-3xl">schedule</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

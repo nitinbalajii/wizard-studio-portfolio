@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Video Editor Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#131313",
+                "outline-variant": "#4c4354",
+                "outline": "#988ca0",
+                "inverse-primary": "#8422dc",
+                "surface-container-low": "#1c1b1b",
+                "on-secondary-fixed-variant": "#513e6b",
+                "tertiary": "#c6c6c7",
+                "secondary-fixed": "#eddcff",
+                "primary-container": "#8a2be2",
+                "surface-bright": "#3a3939",
+                "surface": "#131313",
+                "on-background": "#e5e2e1",
+                "on-secondary-fixed": "#24113d",
+                "on-primary": "#480081",
+                "on-error": "#690005",
+                "surface-tint": "#dcb8ff",
+                "inverse-on-surface": "#313030",
+                "secondary": "#d5bcf3",
+                "on-tertiary": "#2f3131",
+                "on-surface-variant": "#cfc2d7",
+                "tertiary-fixed": "#e2e2e2",
+                "on-tertiary-fixed-variant": "#454747",
+                "on-error-container": "#ffdad6",
+                "on-secondary-container": "#c7aee4",
+                "on-primary-fixed-variant": "#6700b5",
+                "on-secondary": "#3a2753",
+                "tertiary-fixed-dim": "#c6c6c7",
+                "tertiary-container": "#626464",
+                "surface-variant": "#353534",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary-fixed-dim": "#d5bcf3",
+                "inverse-surface": "#e5e2e1",
+                "primary-fixed-dim": "#dcb8ff",
+                "surface-container-high": "#2a2a2a",
+                "secondary-container": "#54406e",
+                "primary-fixed": "#efdbff",
+                "on-tertiary-fixed": "#1a1c1c",
+                "surface-dim": "#131313",
+                "on-surface": "#e5e2e1",
+                "on-primary-fixed": "#2c0051",
+                "error": "#ffb4ab",
+                "surface-container": "#201f1f",
+                "primary": "#dcb8ff",
+                "on-primary-container": "#eed9ff",
+                "error-container": "#93000a",
+                "surface-container-highest": "#353534",
+                "on-tertiary-container": "#e1e1e1"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "container-max": "1280px",
+                "section-gap": "120px",
+                "margin-mobile": "20px",
+                "gutter": "24px",
+                "unit": "8px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Space Grotesk"
+                ],
+                "display-xl": [
+                        "Space Grotesk"
+                ],
+                "label-sm": [
+                        "Space Grotesk"
+                ],
+                "headline-lg": [
+                        "Space Grotesk"
+                ],
+                "body-md": [
+                        "Manrope"
+                ],
+                "body-lg": [
+                        "Manrope"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-xl": [
+                        "80px",
+                        {
+                                "lineHeight": "90px",
+                                "letterSpacing": "-0.03em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.1em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-btn {
+            border: 2px solid #8422dc;
+            box-shadow: 0 0 15px rgba(132, 34, 220, 0.4);
+            background-color: transparent;
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #dcb8ff, #8422dc);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased relative min-h-screen font-body-md overflow-x-hidden">
+<div class="film-grain"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full h-[40px] z-50 bg-transparent backdrop-blur-[20px] shadow-none backdrop-saturate-150 border-b border-white/10 flex justify-between items-center px-8">
+<div class="text-xl font-bold text-white tracking-tighter">EDITOR</div>
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm text-white border-b border-primary pb-1" href="#">Work</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-primary transition-all duration-300 hover:glow-sm scale-95 active:scale-90 transition-transform" href="#">Services</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-primary transition-all duration-300 hover:glow-sm scale-95 active:scale-90 transition-transform" href="#">Process</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-primary transition-all duration-300 hover:glow-sm scale-95 active:scale-90 transition-transform" href="#">About</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-primary transition-all duration-300 hover:glow-sm scale-95 active:scale-90 transition-transform" href="#">Contact</a>
+</div>
+<button class="hidden md:block glow-btn text-primary px-4 py-1 rounded-full font-label-sm text-label-sm uppercase">Let's Talk</button>
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center px-margin-mobile overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="A close-up of a high-end film editing console in a dark, atmospheric studio. The glowing screens display complex non-linear editing timelines with vibrant audio waveforms and video tracks. The overall aesthetic is moody and technological, dominated by deep blacks and illuminated by neon purple and cool blue interface elements, conveying a premium cinematic workflow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq3OiB-EvTrDdxVj1cRTPjKBAFmInOpsBYkSJI8_XO5EDjMGou-dSRGTlcnvwlYpwZc6SEEbHUXtqVOmq0R3ZQHMthQ7L1ev4wEiXDUZmw40JSVhqggKV0Ffdrg9Asp7G0vYZgbyaaO4_iNQctB42Rx1GZ2zGQD3yR988gVUdmin0YBj2ZhQnVdmBHMlVMa_xY35spOQKicWtur_0rwz0Ts15tFmzMQIgQijfOepLZUPUE6T0if3MukI8cTlAZvM43SfMpm_6Z-Nk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto text-center flex flex-col items-center gap-6 mt-12">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest px-4 py-2 glass-card rounded-full inline-block">Professional Cinematic Editor</span>
+<h1 class="font-display-xl text-display-xl text-white max-w-4xl">Editing That Turns Raw Footage Into <span class="text-gradient">Stories</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Elevating commercial, narrative, and music video projects with precise pacing, color grading, and immersive sound design.</p>
+<div class="flex flex-col sm:flex-row gap-4 mt-8">
+<button class="glow-btn text-white px-8 py-4 rounded-full font-label-sm text-label-sm uppercase hover:bg-inverse-primary transition-colors">View Showreel</button>
+<button class="glass-card text-white px-8 py-4 rounded-full font-label-sm text-label-sm uppercase hover:bg-white/10 transition-colors">Let's Talk</button>
+</div>
+</div>
+</section>
+<!-- Featured Work -->
+<section class="py-section-gap px-margin-mobile">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-8 border-l-4 border-primary pl-4">Featured Work</h2>
+<!-- Portfolio Filters -->
+<div class="flex flex-wrap gap-3 mb-10">
+<button class="px-5 py-2.5 rounded-full text-sm font-label-sm uppercase tracking-wider bg-primary text-on-primary">All Works</button>
+<button class="px-5 py-2.5 rounded-full text-sm font-label-sm uppercase tracking-wider glass-card text-white hover:bg-white/10 transition-colors">Commercials</button>
+<button class="px-5 py-2.5 rounded-full text-sm font-label-sm uppercase tracking-wider glass-card text-white hover:bg-white/10 transition-colors">Music Videos</button>
+<button class="px-5 py-2.5 rounded-full text-sm font-label-sm uppercase tracking-wider glass-card text-white hover:bg-white/10 transition-colors">Narrative</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Project 1 (Spans 8 cols) -->
+<div class="md:col-span-8 group relative rounded-lg overflow-hidden glass-card">
+<img class="w-full h-[530px] md:h-[618px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A dramatic still frame from a moody commercial shoot. A sleek sports car is driving on a wet, neon-lit city street at night. The color grading is highly stylized with deep cinematic teals and intense purple and magenta highlights reflecting off the wet asphalt, matching the high-end, mysterious brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9jdMYuhapwKZF27KOmvdo6B7w6IYzaJRQilZMXDAzaNfwMX5V9uhymLG9FOXy_5heJKkXMm94-WJit0VxLZBL7fydZQ46IWdPqesUmJiOU2irUuMEanWqYgXDzZ1T9Ah_6CfAcRm5jeDiAPaf44FlDCbg-Ka_45-JfSztYc_H4AkxqrbdaLDjMy_uTaizOJ3Uvo1hKd8RyCDOCfgjSqG5Y3ZrdRQE572GUY4dRtuL40u1DCfrjL_krlJfBVaXXYJ9XvUKyrouw8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+<span class="font-label-sm text-label-sm text-primary mb-2">Automotive Commercial</span>
+<h3 class="font-headline-md text-headline-md text-white">Midnight Drive</h3>
+</div>
+</div>
+<!-- Project 2 (Spans 4 cols) -->
+<div class="md:col-span-4 group relative rounded-lg overflow-hidden glass-card flex flex-col">
+<div class="relative flex-grow">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-contrast cinematic portrait of a musician performing live. The stage is dark, illuminated by striking, sharp beams of purple and blue lighting cutting through atmospheric haze. The image conveys raw energy and intense emotion, graded to fit a high-end music video production aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJBxpaJ9TQmfKTkxeHlpzY8j7clwCFG3eJVJ3n7iGdt-h5DIYZZNvIzBq5rxNC3RsJtGtGK-rEH1H0DcIl6vUsiW7RX-od3DOD9dtNpCNm4OGwZSMNkYpSNA5ofXcT80tijEArAOMSoAZYTyAkx2wd92M4Et45EJWmS08eXeJ7p0bQD2dk8klXzUu3d9XP--WxvVgXjifiM5yFgp0jrZcT8BtuUAhJ2COwRLDNmZXwGtGD8d4sXrsWr8fGDXbD9954tnCxZL34H0Q"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-6 bg-surface-container/50 backdrop-blur-md relative z-10">
+<span class="font-label-sm text-label-sm text-primary mb-1 block">Music Video</span>
+<h3 class="font-body-lg text-body-lg font-bold text-white">Neon Pulse - Live</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Before & After Breakdown -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-low/30 relative">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-4">Color Grading</span>
+<h2 class="font-headline-lg text-headline-lg text-white">Before &amp; After</h2>
+</div>
+<div class="glass-card rounded-xl p-6 md:p-12 flex flex-col md:flex-row gap-8">
+<!-- Before -->
+<div class="flex-1 space-y-4">
+<h3 class="font-headline-md text-headline-md text-white/50 border-b border-white/10 pb-4">LOG / Raw</h3>
+<img alt="Raw footage" class="w-full aspect-video object-cover rounded-lg grayscale opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9jdMYuhapwKZF27KOmvdo6B7w6IYzaJRQilZMXDAzaNfwMX5V9uhymLG9FOXy_5heJKkXMm94-WJit0VxLZBL7fydZQ46IWdPqesUmJiOU2irUuMEanWqYgXDzZ1T9Ah_6CfAcRm5jeDiAPaf44FlDCbg-Ka_45-JfSztYc_H4AkxqrbdaLDjMy_uTaizOJ3Uvo1hKd8RyCDOCfgjSqG5Y3ZrdRQE572GUY4dRtuL40u1DCfrjL_krlJfBVaXXYJ9XvUKyrouw8"/>
+</div>
+<!-- After -->
+<div class="flex-1 space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary border-b border-primary/30 pb-4">Final Grade</h3>
+<img alt="Graded footage" class="w-full aspect-video object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9jdMYuhapwKZF27KOmvdo6B7w6IYzaJRQilZMXDAzaNfwMX5V9uhymLG9FOXy_5heJKkXMm94-WJit0VxLZBL7fydZQ46IWdPqesUmJiOU2irUuMEanWqYgXDzZ1T9Ah_6CfAcRm5jeDiAPaf44FlDCbg-Ka_45-JfSztYc_H4AkxqrbdaLDjMy_uTaizOJ3Uvo1hKd8RyCDOCfgjSqG5Y3ZrdRQE572GUY4dRtuL40u1DCfrjL_krlJfBVaXXYJ9XvUKyrouw8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-section-gap px-margin-mobile">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-l-4 border-primary pl-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white">Post-Production<br/>Services</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-8 rounded-xl hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform">movie_edit</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Offline Editing</h3>
+<p class="font-body-md text-on-surface-variant">Crafting the story, pacing, and emotional rhythm from raw footage.</p>
+</div>
+<div class="glass-card p-8 rounded-xl hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform">palette</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Color Grading</h3>
+<p class="font-body-md text-on-surface-variant">Cinematic color correction and stylized grading to elevate visual impact.</p>
+</div>
+<div class="glass-card p-8 rounded-xl hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform">graphic_eq</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Sound Design</h3>
+<p class="font-body-md text-on-surface-variant">Immersive audio mixing, foley, and soundscape creation.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Timeline -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-20">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-4">Workflow</span>
+<h2 class="font-headline-lg text-headline-lg text-white">The Process</h2>
+</div>
+<div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:-translate-x-px md:before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/20 before:to-transparent">
+<!-- Step 1 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full glass-card border-2 border-primary bg-background shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(132,34,220,0.4)] relative z-10">
+<span class="font-label-sm text-white">01</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-xl">
+<h3 class="font-headline-md text-xl text-white mb-2">Ingest &amp; Assembly</h3>
+<p class="font-body-md text-on-surface-variant">Organizing footage, syncing audio, and building the initial timeline structure.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full glass-card border-2 border-white/20 bg-background shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10">
+<span class="font-label-sm text-white/50">02</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-xl">
+<h3 class="font-headline-md text-xl text-white mb-2">Rough Cut</h3>
+<p class="font-body-md text-on-surface-variant">Establishing the narrative flow, pacing, and basic structure of the piece.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full glass-card border-2 border-white/20 bg-background shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10">
+<span class="font-label-sm text-white/50">03</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-xl">
+<h3 class="font-headline-md text-xl text-white mb-2">Refinement &amp; Polish</h3>
+<p class="font-body-md text-on-surface-variant">Locking picture, color grading, sound design, and adding visual effects.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-black/90 dark:bg-zinc-950/90 w-full py-12 border-t border-zinc-800">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-lg font-black text-white">EDITOR</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-zinc-500 hover:text-white transition-colors duration-500 uppercase tracking-widest" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-zinc-500 hover:text-white transition-colors duration-500 uppercase tracking-widest" href="#">Vimeo</a>
+<a class="font-label-sm text-label-sm text-zinc-500 hover:text-white transition-colors duration-500 uppercase tracking-widest" href="#">LinkedIn</a>
+<a class="font-label-sm text-label-sm text-zinc-500 hover:text-white transition-colors duration-500 uppercase tracking-widest" href="#">Back to Top</a>
+</div>
+<div class="font-label-sm text-[10px] text-zinc-500 tracking-widest uppercase text-center">© 2024 CINEMATIC REEL. ALL RIGHTS RESERVED.</div>
+</div>
+</footer>
+</body></html>

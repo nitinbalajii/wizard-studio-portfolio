@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIZARD STUDIO - Cinematic Editor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#06010f",
+                        surface: "#0d021f",
+                        primary: "#a855f7",
+                        "primary-glow": "#c084fc",
+                        secondary: "#7e22ce"
+                    },
+                    fontFamily: {
+                        sans: ["Manrope", "sans-serif"],
+                        display: ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'purple-glow': 'radial-gradient(circle at top, rgba(126, 34, 206, 0.4) 0%, rgba(6, 1, 15, 1) 50%)',
+                        'card-gradient': 'linear-gradient(180deg, rgba(30, 10, 60, 0.8) 0%, rgba(15, 5, 30, 0.8) 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #06010f;
+            color: #f3e8ff;
+            overflow-x: hidden;
+        }
+        
+        /* Subtle dotted background grid based on reference */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bento-card {
+            background: linear-gradient(180deg, rgba(40, 15, 80, 0.4) 0%, rgba(20, 5, 40, 0.4) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-top: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 24px;
+            box-shadow: inset 0 1px 20px rgba(168, 85, 247, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: inset 0 1px 20px rgba(168, 85, 247, 0.2), 0 0 30px rgba(126, 34, 206, 0.4);
+            transform: translateY(-4px);
+        }
+        .purple-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #7e22ce, #a855f7);
+            color: white;
+            border: none;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            color: #d8b4fe;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: #a855f7;
+        }
+        .text-glow {
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+        }
+        
+        /* YouTube Hover Preview scale fix */
+        .yt-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-purple-glow bg-no-repeat bg-fixed">
+
+<!-- Structured Background Grid -->
+<div class="bg-grid"></div>
+
+<!-- 3D Background Orbs -->
+<div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
+<div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
+<div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+
+<!-- Minimal Navbar -->
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#06010f]/80 backdrop-blur-xl border-b border-purple-500/10 flex items-center">
+    <div class="flex justify-between items-center px-8 w-full max-w-7xl mx-auto h-full">
+        <a class="text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
+            WIZARD STUDIO
+        </a>
+        <div class="hidden md:flex items-center gap-8 bg-surface/50 px-8 py-3 rounded-full border border-purple-500/20">
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="index.html">Home</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="projects.html">Projects</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="services.html">Services & Process</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="about.html">About & Contact</a>
+        </div>
+        <a class="btn-primary font-display text-sm px-6 py-2.5 rounded-full" href="about.html#contact">Let's Talk →</a>
+    </div>
+</nav>
+<main class="min-h-screen">
+
+<!-- Services Hero -->
+<section class="pt-[160px] pb-16 px-8 max-w-4xl mx-auto text-center z-10 relative">
+    <h1 class="text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tight text-glow">
+        The Process
+    </h1>
+    <p class="text-lg text-purple-200/80 mb-10 font-light">
+        A streamlined workflow designed to deliver premium results efficiently and collaboratively.
+    </p>
+</section>
+
+<!-- Dashboard Mockup & Services -->
+<section class="py-12 px-8 max-w-7xl mx-auto z-10 relative">
+    <div class="bento-card p-2 md:p-8 relative">
+        <div class="bg-[#0a0510] border border-purple-500/20 rounded-xl flex flex-col md:flex-row overflow-hidden">
+            <!-- Sidebar -->
+            <div class="w-full md:w-64 border-r border-purple-500/10 p-6 hidden md:block">
+                <h3 class="text-xs text-purple-400 font-display mb-6 tracking-widest uppercase">Post-Production</h3>
+                <ul class="space-y-4 text-sm text-purple-200">
+                    <li class="flex items-center gap-3 text-white bg-purple-900/30 px-3 py-2 rounded-lg"><span class="material-symbols-outlined text-sm text-primary">movie_edit</span> Offline Editing</li>
+                    <li class="flex items-center gap-3 hover:text-white transition-colors px-3 py-2"><span class="material-symbols-outlined text-sm">palette</span> Color Grading</li>
+                    <li class="flex items-center gap-3 hover:text-white transition-colors px-3 py-2"><span class="material-symbols-outlined text-sm">graphic_eq</span> Sound Design</li>
+                    <li class="flex items-center gap-3 hover:text-white transition-colors px-3 py-2"><span class="material-symbols-outlined text-sm">animation</span> Motion Graphics</li>
+                </ul>
+            </div>
+            
+            <!-- Main Content Area (Process) -->
+            <div class="flex-1 p-6 md:p-12 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.1),transparent)]"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-500">
+                        <h4 class="text-sm text-purple-400 mb-2">Phase 1</h4>
+                        <p class="text-2xl font-display text-white mb-2">Discovery</p>
+                        <p class="text-xs text-purple-300">Understanding your vision, target audience, and project goals before cutting a single frame.</p>
+                    </div>
+                    
+                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-fuchsia-500">
+                        <h4 class="text-sm text-purple-400 mb-2">Phase 2</h4>
+                        <p class="text-2xl font-display text-white mb-2">Rough Cut</p>
+                        <p class="text-xs text-purple-300">Structuring the narrative and pacing to ensure the core message hits hard.</p>
+                    </div>
+
+                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-indigo-500">
+                        <h4 class="text-sm text-purple-400 mb-2">Phase 3</h4>
+                        <p class="text-2xl font-display text-white mb-2">Revisions</p>
+                        <p class="text-xs text-purple-300">Collaborative tweaking, incorporating VFX, motion graphics, and advanced sound design.</p>
+                    </div>
+
+                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-400">
+                        <h4 class="text-sm text-purple-400 mb-2">Phase 4</h4>
+                        <p class="text-2xl font-display text-white mb-2">Final Polish</p>
+                        <p class="text-xs text-purple-300">Color grading, audio mastering, and exporting in all required formats.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="w-full py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
+    <div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-8">
+        <div class="text-xl font-display font-bold text-white flex items-center gap-2">
+            WIZARD STUDIO
+        </div>
+        <div class="flex gap-8">
+            <a class="text-purple-300 hover:text-white transition-colors" href="https://www.youtube.com/@networthdecode" target="_blank">YouTube Channel</a>
+            <a class="text-purple-300 hover:text-white transition-colors" href="#">Instagram</a>
+            <a class="text-purple-300 hover:text-white transition-colors" href="#">LinkedIn</a>
+        </div>
+        <p class="text-purple-500/50 text-sm">© 2024 Wizard Studio. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // YouTube Hover Preview Logic
+    document.querySelectorAll('.video-card').forEach(card => {
+        let timer = null;
+        
+        card.addEventListener('mouseenter', () => {
+            // Delay to prevent loading if user is just quickly scrolling past
+            timer = setTimeout(() => {
+                const vidId = card.getAttribute('data-vid');
+                const container = card.querySelector('.video-container');
+                if(!container.innerHTML) {
+                    // Inject iframe. Autoplay=1, Mute=1, Controls=1, Loop=1
+                    container.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${vidId}?autoplay=1&mute=1&controls=1&disablekb=1&fs=0&modestbranding=1&rel=0&loop=1&playlist=${vidId}&playsinline=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+                }
+            }, 300); 
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            clearTimeout(timer);
+            const container = card.querySelector('.video-container');
+            // Remove iframe completely to save memory/bandwidth
+            container.innerHTML = '';
+        });
+    });
+</script>
+
+</body>
+</html>

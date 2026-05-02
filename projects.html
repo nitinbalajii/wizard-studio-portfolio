@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIZARD STUDIO - Cinematic Editor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#06010f",
+                        surface: "#0d021f",
+                        primary: "#a855f7",
+                        "primary-glow": "#c084fc",
+                        secondary: "#7e22ce"
+                    },
+                    fontFamily: {
+                        sans: ["Manrope", "sans-serif"],
+                        display: ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'purple-glow': 'radial-gradient(circle at top, rgba(126, 34, 206, 0.4) 0%, rgba(6, 1, 15, 1) 50%)',
+                        'card-gradient': 'linear-gradient(180deg, rgba(30, 10, 60, 0.8) 0%, rgba(15, 5, 30, 0.8) 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #06010f;
+            color: #f3e8ff;
+            overflow-x: hidden;
+        }
+        
+        /* Subtle dotted background grid based on reference */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bento-card {
+            background: linear-gradient(180deg, rgba(40, 15, 80, 0.4) 0%, rgba(20, 5, 40, 0.4) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-top: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 24px;
+            box-shadow: inset 0 1px 20px rgba(168, 85, 247, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: inset 0 1px 20px rgba(168, 85, 247, 0.2), 0 0 30px rgba(126, 34, 206, 0.4);
+            transform: translateY(-4px);
+        }
+        .purple-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #7e22ce, #a855f7);
+            color: white;
+            border: none;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            color: #d8b4fe;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: #a855f7;
+        }
+        .text-glow {
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+        }
+        
+        /* YouTube Hover Preview scale fix */
+        .yt-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-purple-glow bg-no-repeat bg-fixed">
+
+<!-- Structured Background Grid -->
+<div class="bg-grid"></div>
+
+<!-- 3D Background Orbs -->
+<div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
+<div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
+<div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+
+<!-- Minimal Navbar -->
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#06010f]/80 backdrop-blur-xl border-b border-purple-500/10 flex items-center">
+    <div class="flex justify-between items-center px-8 w-full max-w-7xl mx-auto h-full">
+        <a class="text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
+            WIZARD STUDIO
+        </a>
+        <div class="hidden md:flex items-center gap-8 bg-surface/50 px-8 py-3 rounded-full border border-purple-500/20">
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="index.html">Home</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="projects.html">Projects</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="services.html">Services & Process</a>
+            <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="about.html">About & Contact</a>
+        </div>
+        <a class="btn-primary font-display text-sm px-6 py-2.5 rounded-full" href="about.html#contact">Let's Talk →</a>
+    </div>
+</nav>
+<main class="min-h-screen">
+
+<!-- Portfolio Hero -->
+<section class="pt-[160px] pb-16 px-8 max-w-7xl mx-auto text-center z-10 relative">
+    <h1 class="text-6xl font-display font-bold text-white mb-6 tracking-tighter text-glow">
+        Featured Work
+    </h1>
+    <p class="text-xl text-purple-300 mb-6">A curated selection of my most impactful edits for Net Worth Decode.</p>
+    <a href="https://www.youtube.com/@networthdecode" target="_blank" class="inline-flex items-center gap-2 bg-red-600/20 text-red-400 border border-red-500/30 px-6 py-2 rounded-full font-display text-sm hover:bg-red-600/40 transition-colors">
+        <span class="material-symbols-outlined text-lg">smart_display</span>
+        Subscribe to Net Worth Decode
+    </a>
+</section>
+
+<!-- Stats Row -->
+<section class="py-8 px-8 max-w-4xl mx-auto grid grid-cols-4 text-center divide-x divide-purple-500/20 z-10 relative">
+    <div>
+        <p class="text-4xl font-display font-bold text-fuchsia-400 mb-2">50+</p>
+        <p class="text-sm text-purple-300">Projects</p>
+    </div>
+    <div>
+        <p class="text-4xl font-display font-bold text-purple-400 mb-2">10M</p>
+        <p class="text-sm text-purple-300">Views Generated</p>
+    </div>
+    <div>
+        <p class="text-4xl font-display font-bold text-indigo-400 mb-2">4K</p>
+        <p class="text-sm text-purple-300">Delivery</p>
+    </div>
+    <div>
+        <p class="text-4xl font-display font-bold text-purple-400 mb-2">24h</p>
+        <p class="text-sm text-purple-300">Turnaround</p>
+    </div>
+</section>
+
+<!-- Project Grid -->
+<section class="py-16 px-8 max-w-7xl mx-auto z-10 relative">
+    <p class="text-center text-sm font-display text-purple-400 uppercase tracking-widest mb-12">Hover to preview / Click to watch on YouTube.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Video 1 -->
+        <div class="bento-card p-6 flex flex-col gap-6">
+            <a href="https://youtu.be/hWD9UfYpwDc" target="_blank" class="video-card block w-full aspect-video rounded-xl overflow-hidden relative cursor-pointer group" data-vid="hWD9UfYpwDc">
+                <img src="https://img.youtube.com/vi/hWD9UfYpwDc/maxresdefault.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Project 1">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-lg">play_circle</span>
+                </div>
+                <div class="video-container yt-iframe-wrapper absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            </a>
+            <div>
+                <h2 class="text-2xl font-display font-bold text-white mb-2">The Billion Dollar Secret</h2>
+                <p class="text-sm text-purple-300 mb-4">High-retention documentary style edit breaking down massive wealth creation.</p>
+                <a href="https://youtu.be/hWD9UfYpwDc" target="_blank" class="text-primary hover:text-fuchsia-400 font-display text-sm tracking-widest uppercase flex items-center gap-1 transition-colors">Watch Full Video <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+            </div>
+        </div>
+        
+        <!-- Video 2 -->
+        <div class="bento-card p-6 flex flex-col gap-6">
+            <a href="https://youtu.be/uPH3TmIDKIw" target="_blank" class="video-card block w-full aspect-video rounded-xl overflow-hidden relative cursor-pointer group" data-vid="uPH3TmIDKIw">
+                <img src="https://img.youtube.com/vi/uPH3TmIDKIw/maxresdefault.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Project 2">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-lg">play_circle</span>
+                </div>
+                <div class="video-container yt-iframe-wrapper absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            </a>
+            <div>
+                <h2 class="text-2xl font-display font-bold text-white mb-2">Behind The Fortune</h2>
+                <p class="text-sm text-purple-300 mb-4">Dynamic cuts and immersive sound design to keep viewers engaged for the full duration.</p>
+                <a href="https://youtu.be/uPH3TmIDKIw" target="_blank" class="text-primary hover:text-fuchsia-400 font-display text-sm tracking-widest uppercase flex items-center gap-1 transition-colors">Watch Full Video <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+            </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="bento-card p-6 flex flex-col gap-6">
+            <a href="https://youtu.be/zH1Kfz-BNU4" target="_blank" class="video-card block w-full aspect-video rounded-xl overflow-hidden relative cursor-pointer group" data-vid="zH1Kfz-BNU4">
+                <img src="https://img.youtube.com/vi/zH1Kfz-BNU4/maxresdefault.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Project 3">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-lg">play_circle</span>
+                </div>
+                <div class="video-container yt-iframe-wrapper absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            </a>
+            <div>
+                <h2 class="text-2xl font-display font-bold text-white mb-2">Net Worth Revealed</h2>
+                <p class="text-sm text-purple-300 mb-4">Visual storytelling combined with stark graphical overlays detailing financial data.</p>
+                <a href="https://youtu.be/zH1Kfz-BNU4" target="_blank" class="text-primary hover:text-fuchsia-400 font-display text-sm tracking-widest uppercase flex items-center gap-1 transition-colors">Watch Full Video <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+            </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="bento-card p-6 flex flex-col gap-6">
+            <a href="https://youtu.be/suDSudNaMm8" target="_blank" class="video-card block w-full aspect-video rounded-xl overflow-hidden relative cursor-pointer group" data-vid="suDSudNaMm8">
+                <img src="https://img.youtube.com/vi/suDSudNaMm8/maxresdefault.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Project 4">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-lg">play_circle</span>
+                </div>
+                <div class="video-container yt-iframe-wrapper absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            </a>
+            <div>
+                <h2 class="text-2xl font-display font-bold text-white mb-2">The Empire Builder</h2>
+                <p class="text-sm text-purple-300 mb-4">Cinematic color grading and fast-paced motion graphics for maximum retention.</p>
+                <a href="https://youtu.be/suDSudNaMm8" target="_blank" class="text-primary hover:text-fuchsia-400 font-display text-sm tracking-widest uppercase flex items-center gap-1 transition-colors">Watch Full Video <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+            </div>
+        </div>
+        
+        <!-- Video 5 (Spans full width) -->
+        <div class="md:col-span-2 bento-card p-6 flex flex-col md:flex-row gap-8 items-center max-w-5xl mx-auto w-full">
+            <a href="https://youtu.be/E5KFMxTyycQ" target="_blank" class="video-card block w-full md:w-3/5 aspect-video rounded-xl overflow-hidden relative cursor-pointer group" data-vid="E5KFMxTyycQ">
+                <img src="https://img.youtube.com/vi/E5KFMxTyycQ/maxresdefault.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Project 5">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-6xl text-white/90 drop-shadow-lg">play_circle</span>
+                </div>
+                <div class="video-container yt-iframe-wrapper absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            </a>
+            <div class="w-full md:w-2/5">
+                <h2 class="text-3xl font-display font-bold text-white mb-4 leading-tight">Mastering The Game</h2>
+                <p class="text-sm text-purple-300 mb-6">A masterclass in YouTube documentary editing. This video perfectly balances deep analysis with highly engaging visual hooks.</p>
+                <a href="https://youtu.be/E5KFMxTyycQ" target="_blank" class="btn-primary w-full block text-center py-3 rounded-full font-display text-sm tracking-widest uppercase">Watch Featured Edit</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer class="w-full py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
+    <div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-8">
+        <div class="text-xl font-display font-bold text-white flex items-center gap-2">
+            WIZARD STUDIO
+        </div>
+        <div class="flex gap-8">
+            <a class="text-purple-300 hover:text-white transition-colors" href="https://www.youtube.com/@networthdecode" target="_blank">YouTube Channel</a>
+            <a class="text-purple-300 hover:text-white transition-colors" href="#">Instagram</a>
+            <a class="text-purple-300 hover:text-white transition-colors" href="#">LinkedIn</a>
+        </div>
+        <p class="text-purple-500/50 text-sm">© 2024 Wizard Studio. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // YouTube Hover Preview Logic
+    document.querySelectorAll('.video-card').forEach(card => {
+        let timer = null;
+        
+        card.addEventListener('mouseenter', () => {
+            // Delay to prevent loading if user is just quickly scrolling past
+            timer = setTimeout(() => {
+                const vidId = card.getAttribute('data-vid');
+                const container = card.querySelector('.video-container');
+                if(!container.innerHTML) {
+                    // Inject iframe. Autoplay=1, Mute=1, Controls=1, Loop=1
+                    container.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${vidId}?autoplay=1&mute=1&controls=1&disablekb=1&fs=0&modestbranding=1&rel=0&loop=1&playlist=${vidId}&playsinline=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+                }
+            }, 300); 
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            clearTimeout(timer);
+            const container = card.querySelector('.video-container');
+            // Remove iframe completely to save memory/bandwidth
+            container.innerHTML = '';
+        });
+    });
+</script>
+
+</body>
+</html>
