@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>WIZARD STUDIO - Cinematic Editor</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -32,10 +32,12 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             background-color: #06010f;
             color: #f3e8ff;
             overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
         }
         
         /* Subtle dotted background grid based on reference */
@@ -66,7 +68,6 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
-            z-index: -1;
             animation: float 10s infinite alternate ease-in-out;
         }
         @keyframes float {
@@ -111,104 +112,127 @@
 <!-- Structured Background Grid -->
 <div class="bg-grid"></div>
 
-<!-- 3D Background Orbs -->
-<div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
-<div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
-<div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+<!-- 3D Background Orbs Wrapped to Prevent Overflow -->
+<div class="fixed inset-0 overflow-hidden z-[-1] pointer-events-none">
+    <div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
+    <div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
+    <div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+</div>
 
 <!-- Minimal Navbar -->
 <nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#06010f]/80 backdrop-blur-xl border-b border-purple-500/10 flex items-center">
-    <div class="flex justify-between items-center px-8 w-full max-w-7xl mx-auto h-full">
-        <a class="text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
+    <div class="flex justify-between items-center px-4 md:px-8 w-full max-w-7xl mx-auto h-full">
+        <a class="text-lg md:text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
             WIZARD STUDIO
         </a>
+        
+        <!-- Desktop Menu -->
         <div class="hidden md:flex items-center gap-8 bg-surface/50 px-8 py-3 rounded-full border border-purple-500/20">
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="index.html">Home</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="projects.html">Projects</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="services.html">Services & Process</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="about.html">About & Contact</a>
         </div>
-        <a class="btn-primary font-display text-sm px-6 py-2.5 rounded-full" href="about.html#contact">Let's Talk →</a>
+        
+        <!-- Mobile Actions -->
+        <div class="flex items-center gap-4">
+            <a class="btn-primary font-display text-xs md:text-sm px-4 md:px-6 py-2 md:py-2.5 rounded-full" href="about.html#contact">Let's Talk</a>
+            <button id="mobile-menu-btn" class="md:hidden text-white flex items-center justify-center p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
     </div>
 </nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#06010f]/95 backdrop-blur-2xl z-[60] hidden flex-col items-center justify-center gap-8 opacity-0 transition-opacity duration-300">
+    <button id="close-menu-btn" class="absolute top-6 right-6 text-white p-2">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="index.html">Home</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="projects.html">Projects</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="services.html">Services & Process</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="about.html">About & Contact</a>
+</div>
+
 <main class="min-h-screen">
 
 <!-- About Hero -->
-<section class="pt-[160px] pb-16 px-8 max-w-3xl mx-auto text-center z-10 relative">
-    <h1 class="text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tight text-glow">
+<section class="pt-[140px] md:pt-[160px] pb-12 md:pb-16 px-4 md:px-8 max-w-3xl mx-auto text-center z-10 relative">
+    <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-4 md:mb-6 tracking-tight text-glow">
         Behind the Console
     </h1>
-    <p class="text-lg text-purple-200/80 mb-12 font-light">
+    <p class="text-base md:text-lg text-purple-200/80 mb-8 md:mb-12 font-light px-4">
         With over 5 years of experience cutting high-end commercial and digital content, Wizard Studio specializes in creating visual narratives that don't just look cinematic, but evoke genuine emotion.
     </p>
 </section>
 
-<section class="px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 z-10 relative mb-24">
-    <div class="bento-card p-2 h-[500px] overflow-hidden relative group">
+<section class="px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 z-10 relative mb-16 md:mb-24">
+    <div class="bento-card p-2 h-[400px] md:h-[500px] overflow-hidden relative group">
         <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover filter brightness-75 contrast-125 saturate-50 group-hover:scale-105 transition-transform duration-700" alt="Editor">
         <div class="absolute inset-0 bg-gradient-to-t from-[#06010f] to-transparent"></div>
-        <div class="absolute bottom-8 left-8">
-            <h3 class="text-3xl font-display font-bold text-white mb-2">The Architect</h3>
-            <p class="text-purple-300">Every frame matters.</p>
+        <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+            <h3 class="text-2xl md:text-3xl font-display font-bold text-white mb-2">The Architect</h3>
+            <p class="text-sm md:text-base text-purple-300">Every frame matters.</p>
         </div>
     </div>
     
     <div class="flex flex-col justify-center gap-6">
-        <div class="bento-card p-8">
-            <span class="material-symbols-outlined text-4xl text-fuchsia-400 mb-4 block">format_quote</span>
-            <p class="text-lg text-white font-light italic mb-6">"Wizard Studio's pacing and color grading completely elevated our channel. They delivered a cinematic masterpiece ahead of schedule."</p>
+        <div class="bento-card p-6 md:p-8">
+            <span class="material-symbols-outlined text-3xl md:text-4xl text-fuchsia-400 mb-4 block">format_quote</span>
+            <p class="text-base md:text-lg text-white font-light italic mb-6">"Wizard Studio's pacing and color grading completely elevated our channel. They delivered a cinematic masterpiece ahead of schedule."</p>
             <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-purple-800"></div>
                 <div>
-                    <p class="text-sm font-bold text-white">Net Worth Decode</p>
-                    <p class="text-xs text-purple-400">YouTube Channel</p>
+                    <p class="text-xs md:text-sm font-bold text-white">Net Worth Decode</p>
+                    <p class="text-[10px] md:text-xs text-purple-400">YouTube Channel</p>
                 </div>
             </div>
         </div>
         
-        <div class="grid grid-cols-2 gap-6">
-            <div class="bento-card p-6 text-center">
-                 <p class="text-xl font-display font-bold text-white mb-2">Premiere Pro</p>
-                 <p class="text-xs text-purple-400">Expert</p>
+        <div class="grid grid-cols-2 gap-4 md:gap-6">
+            <div class="bento-card p-4 md:p-6 text-center">
+                 <p class="text-lg md:text-xl font-display font-bold text-white mb-1 md:mb-2">Premiere Pro</p>
+                 <p class="text-[10px] md:text-xs text-purple-400">Expert</p>
             </div>
-            <div class="bento-card p-6 text-center">
-                 <p class="text-xl font-display font-bold text-white mb-2">DaVinci Resolve</p>
-                 <p class="text-xs text-purple-400">Color Grading</p>
+            <div class="bento-card p-4 md:p-6 text-center">
+                 <p class="text-lg md:text-xl font-display font-bold text-white mb-1 md:mb-2">DaVinci</p>
+                 <p class="text-[10px] md:text-xs text-purple-400">Color Grading</p>
             </div>
-            <div class="bento-card p-6 text-center">
-                 <p class="text-xl font-display font-bold text-white mb-2">After Effects</p>
-                 <p class="text-xs text-purple-400">VFX & Motion</p>
+            <div class="bento-card p-4 md:p-6 text-center">
+                 <p class="text-lg md:text-xl font-display font-bold text-white mb-1 md:mb-2">After Effects</p>
+                 <p class="text-[10px] md:text-xs text-purple-400">VFX & Motion</p>
             </div>
-            <div class="bento-card p-6 text-center">
-                 <p class="text-xl font-display font-bold text-white mb-2">Audition</p>
-                 <p class="text-xs text-purple-400">Sound Mixing</p>
+            <div class="bento-card p-4 md:p-6 text-center">
+                 <p class="text-lg md:text-xl font-display font-bold text-white mb-1 md:mb-2">Audition</p>
+                 <p class="text-[10px] md:text-xs text-purple-400">Sound Mixing</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Contact Form -->
-<section class="py-16 px-8 max-w-4xl mx-auto z-10 relative" id="contact">
-    <div class="bento-card p-12 text-center relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-fuchsia-600/20 blur-[100px] rounded-full"></div>
-        <h2 class="text-4xl font-display font-bold text-white mb-4 relative z-10">Ready to Make Your Next Video Stand Out?</h2>
-        <p class="text-purple-300 mb-10 relative z-10">Let's discuss your project requirements and see how we can elevate your visual storytelling.</p>
+<section class="py-12 md:py-16 px-4 md:px-8 max-w-4xl mx-auto z-10 relative" id="contact">
+    <div class="bento-card p-6 md:p-12 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-fuchsia-600/20 blur-[100px] rounded-full pointer-events-none"></div>
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4 relative z-10">Ready to Make Your Next Video Stand Out?</h2>
+        <p class="text-sm md:text-base text-purple-300 mb-8 md:mb-10 relative z-10 px-2">Let's discuss your project requirements and see how we can elevate your visual storytelling.</p>
         
-        <form class="text-left space-y-6 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form class="text-left space-y-4 md:space-y-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                 <div>
-                    <label class="block text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Name</label>
-                    <input type="text" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
+                    <label class="block text-[10px] md:text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Name</label>
+                    <input type="text" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-3 md:p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
                 </div>
                 <div>
-                    <label class="block text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Email</label>
-                    <input type="email" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
+                    <label class="block text-[10px] md:text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Email</label>
+                    <input type="email" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-3 md:p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                 <div>
-                    <label class="block text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Project Type</label>
-                    <select class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
+                    <label class="block text-[10px] md:text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Project Type</label>
+                    <select class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-3 md:p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all appearance-none">
                         <option>Commercial</option>
                         <option>YouTube</option>
                         <option>Music Video</option>
@@ -216,8 +240,8 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Budget</label>
-                    <select class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all">
+                    <label class="block text-[10px] md:text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Budget</label>
+                    <select class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-3 md:p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all appearance-none">
                         <option>$1k - $3k</option>
                         <option>$3k - $10k</option>
                         <option>$10k+</option>
@@ -225,21 +249,21 @@
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Message</label>
-                <textarea rows="4" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all"></textarea>
+                <label class="block text-[10px] md:text-xs font-display text-purple-400 mb-2 uppercase tracking-widest">Message</label>
+                <textarea rows="4" class="w-full bg-[#06010f]/50 border border-purple-500/30 rounded-lg p-3 md:p-4 text-white focus:border-fuchsia-400 focus:ring-1 focus:ring-fuchsia-400 outline-none transition-all"></textarea>
             </div>
-            <button type="button" class="w-full btn-primary py-4 rounded-lg font-display text-lg tracking-wide mt-4 shadow-[0_0_30px_rgba(168,85,247,0.4)]">Send Inquiry</button>
+            <button type="button" class="w-full btn-primary py-3 md:py-4 rounded-lg font-display text-base md:text-lg tracking-wide mt-4 shadow-[0_0_30px_rgba(168,85,247,0.4)]">Send Inquiry</button>
         </form>
     </div>
 </section>
 
 </main>
-<footer class="w-full py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
-    <div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-8">
+<footer class="w-full py-12 md:py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col items-center gap-8">
         <div class="text-xl font-display font-bold text-white flex items-center gap-2">
             WIZARD STUDIO
         </div>
-        <div class="flex gap-8">
+        <div class="flex flex-wrap justify-center gap-6 md:gap-8">
             <a class="text-purple-300 hover:text-white transition-colors" href="https://www.youtube.com/@networthdecode" target="_blank">YouTube Channel</a>
             <a class="text-purple-300 hover:text-white transition-colors" href="#">Instagram</a>
             <a class="text-purple-300 hover:text-white transition-colors" href="#">LinkedIn</a>
@@ -272,6 +296,26 @@
             container.innerHTML = '';
         });
     });
+
+    // Mobile Menu Toggle Logic
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if(mobileBtn && closeBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+            setTimeout(() => mobileMenu.classList.replace('opacity-0', 'opacity-100'), 10);
+        });
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }, 300);
+        });
+    }
 </script>
 
 </body>

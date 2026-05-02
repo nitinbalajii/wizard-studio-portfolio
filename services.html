@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>WIZARD STUDIO - Cinematic Editor</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -32,10 +32,12 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             background-color: #06010f;
             color: #f3e8ff;
             overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
         }
         
         /* Subtle dotted background grid based on reference */
@@ -66,7 +68,6 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
-            z-index: -1;
             animation: float 10s infinite alternate ease-in-out;
         }
         @keyframes float {
@@ -111,44 +112,67 @@
 <!-- Structured Background Grid -->
 <div class="bg-grid"></div>
 
-<!-- 3D Background Orbs -->
-<div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
-<div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
-<div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+<!-- 3D Background Orbs Wrapped to Prevent Overflow -->
+<div class="fixed inset-0 overflow-hidden z-[-1] pointer-events-none">
+    <div class="purple-orb w-[600px] h-[600px] bg-purple-900/30 top-[-200px] left-1/2 -translate-x-1/2"></div>
+    <div class="purple-orb w-[400px] h-[400px] bg-indigo-900/20 top-[40%] left-[-100px]"></div>
+    <div class="purple-orb w-[500px] h-[500px] bg-fuchsia-900/20 bottom-[-100px] right-[-100px]"></div>
+</div>
 
 <!-- Minimal Navbar -->
 <nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#06010f]/80 backdrop-blur-xl border-b border-purple-500/10 flex items-center">
-    <div class="flex justify-between items-center px-8 w-full max-w-7xl mx-auto h-full">
-        <a class="text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
+    <div class="flex justify-between items-center px-4 md:px-8 w-full max-w-7xl mx-auto h-full">
+        <a class="text-lg md:text-xl font-display font-bold text-white tracking-tighter flex items-center gap-2" href="index.html">
             WIZARD STUDIO
         </a>
+        
+        <!-- Desktop Menu -->
         <div class="hidden md:flex items-center gap-8 bg-surface/50 px-8 py-3 rounded-full border border-purple-500/20">
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="index.html">Home</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="projects.html">Projects</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="services.html">Services & Process</a>
             <a class="font-display text-sm text-purple-200 hover:text-white transition-colors" href="about.html">About & Contact</a>
         </div>
-        <a class="btn-primary font-display text-sm px-6 py-2.5 rounded-full" href="about.html#contact">Let's Talk →</a>
+        
+        <!-- Mobile Actions -->
+        <div class="flex items-center gap-4">
+            <a class="btn-primary font-display text-xs md:text-sm px-4 md:px-6 py-2 md:py-2.5 rounded-full" href="about.html#contact">Let's Talk</a>
+            <button id="mobile-menu-btn" class="md:hidden text-white flex items-center justify-center p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
     </div>
 </nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#06010f]/95 backdrop-blur-2xl z-[60] hidden flex-col items-center justify-center gap-8 opacity-0 transition-opacity duration-300">
+    <button id="close-menu-btn" class="absolute top-6 right-6 text-white p-2">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="index.html">Home</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="projects.html">Projects</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="services.html">Services & Process</a>
+    <a class="font-display text-3xl font-bold text-white hover:text-fuchsia-400 transition-colors" href="about.html">About & Contact</a>
+</div>
+
 <main class="min-h-screen">
 
 <!-- Services Hero -->
-<section class="pt-[160px] pb-16 px-8 max-w-4xl mx-auto text-center z-10 relative">
-    <h1 class="text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tight text-glow">
+<section class="pt-[140px] md:pt-[160px] pb-12 md:pb-16 px-4 md:px-8 max-w-4xl mx-auto text-center z-10 relative">
+    <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-4 md:mb-6 tracking-tight text-glow">
         The Process
     </h1>
-    <p class="text-lg text-purple-200/80 mb-10 font-light">
+    <p class="text-base md:text-lg text-purple-200/80 mb-8 md:mb-10 font-light px-4">
         A streamlined workflow designed to deliver premium results efficiently and collaboratively.
     </p>
 </section>
 
 <!-- Dashboard Mockup & Services -->
-<section class="py-12 px-8 max-w-7xl mx-auto z-10 relative">
+<section class="py-8 md:py-12 px-4 md:px-8 max-w-7xl mx-auto z-10 relative">
     <div class="bento-card p-2 md:p-8 relative">
         <div class="bg-[#0a0510] border border-purple-500/20 rounded-xl flex flex-col md:flex-row overflow-hidden">
             <!-- Sidebar -->
-            <div class="w-full md:w-64 border-r border-purple-500/10 p-6 hidden md:block">
+            <div class="w-full md:w-64 border-b md:border-b-0 md:border-r border-purple-500/10 p-6">
                 <h3 class="text-xs text-purple-400 font-display mb-6 tracking-widest uppercase">Post-Production</h3>
                 <ul class="space-y-4 text-sm text-purple-200">
                     <li class="flex items-center gap-3 text-white bg-purple-900/30 px-3 py-2 rounded-lg"><span class="material-symbols-outlined text-sm text-primary">movie_edit</span> Offline Editing</li>
@@ -162,29 +186,29 @@
             <div class="flex-1 p-6 md:p-12 relative overflow-hidden">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.1),transparent)]"></div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-500">
-                        <h4 class="text-sm text-purple-400 mb-2">Phase 1</h4>
-                        <p class="text-2xl font-display text-white mb-2">Discovery</p>
-                        <p class="text-xs text-purple-300">Understanding your vision, target audience, and project goals before cutting a single frame.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 relative z-10">
+                    <div class="bento-card p-4 md:p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-500">
+                        <h4 class="text-xs md:text-sm text-purple-400 mb-2">Phase 1</h4>
+                        <p class="text-xl md:text-2xl font-display text-white mb-2">Discovery</p>
+                        <p class="text-[10px] md:text-xs text-purple-300">Understanding your vision, target audience, and project goals before cutting a single frame.</p>
                     </div>
                     
-                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-fuchsia-500">
-                        <h4 class="text-sm text-purple-400 mb-2">Phase 2</h4>
-                        <p class="text-2xl font-display text-white mb-2">Rough Cut</p>
-                        <p class="text-xs text-purple-300">Structuring the narrative and pacing to ensure the core message hits hard.</p>
+                    <div class="bento-card p-4 md:p-6 bg-[#0d021f]/80 border-l-4 border-l-fuchsia-500">
+                        <h4 class="text-xs md:text-sm text-purple-400 mb-2">Phase 2</h4>
+                        <p class="text-xl md:text-2xl font-display text-white mb-2">Rough Cut</p>
+                        <p class="text-[10px] md:text-xs text-purple-300">Structuring the narrative and pacing to ensure the core message hits hard.</p>
                     </div>
 
-                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-indigo-500">
-                        <h4 class="text-sm text-purple-400 mb-2">Phase 3</h4>
-                        <p class="text-2xl font-display text-white mb-2">Revisions</p>
-                        <p class="text-xs text-purple-300">Collaborative tweaking, incorporating VFX, motion graphics, and advanced sound design.</p>
+                    <div class="bento-card p-4 md:p-6 bg-[#0d021f]/80 border-l-4 border-l-indigo-500">
+                        <h4 class="text-xs md:text-sm text-purple-400 mb-2">Phase 3</h4>
+                        <p class="text-xl md:text-2xl font-display text-white mb-2">Revisions</p>
+                        <p class="text-[10px] md:text-xs text-purple-300">Collaborative tweaking, incorporating VFX, motion graphics, and advanced sound design.</p>
                     </div>
 
-                    <div class="bento-card p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-400">
-                        <h4 class="text-sm text-purple-400 mb-2">Phase 4</h4>
-                        <p class="text-2xl font-display text-white mb-2">Final Polish</p>
-                        <p class="text-xs text-purple-300">Color grading, audio mastering, and exporting in all required formats.</p>
+                    <div class="bento-card p-4 md:p-6 bg-[#0d021f]/80 border-l-4 border-l-purple-400">
+                        <h4 class="text-xs md:text-sm text-purple-400 mb-2">Phase 4</h4>
+                        <p class="text-xl md:text-2xl font-display text-white mb-2">Final Polish</p>
+                        <p class="text-[10px] md:text-xs text-purple-300">Color grading, audio mastering, and exporting in all required formats.</p>
                     </div>
                 </div>
             </div>
@@ -193,12 +217,12 @@
 </section>
 
 </main>
-<footer class="w-full py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
-    <div class="max-w-7xl mx-auto px-8 flex flex-col items-center gap-8">
+<footer class="w-full py-12 md:py-16 border-t border-purple-500/10 bg-[#06010f]/90 mt-32 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col items-center gap-8">
         <div class="text-xl font-display font-bold text-white flex items-center gap-2">
             WIZARD STUDIO
         </div>
-        <div class="flex gap-8">
+        <div class="flex flex-wrap justify-center gap-6 md:gap-8">
             <a class="text-purple-300 hover:text-white transition-colors" href="https://www.youtube.com/@networthdecode" target="_blank">YouTube Channel</a>
             <a class="text-purple-300 hover:text-white transition-colors" href="#">Instagram</a>
             <a class="text-purple-300 hover:text-white transition-colors" href="#">LinkedIn</a>
@@ -231,6 +255,26 @@
             container.innerHTML = '';
         });
     });
+
+    // Mobile Menu Toggle Logic
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if(mobileBtn && closeBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+            setTimeout(() => mobileMenu.classList.replace('opacity-0', 'opacity-100'), 10);
+        });
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }, 300);
+        });
+    }
 </script>
 
 </body>
